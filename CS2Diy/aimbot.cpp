@@ -14,7 +14,7 @@ void 自瞄队列()
 		if (cheat::ActorDistance[0]<= cheat::ActorDistance[1])
 		{
 			cheat::ActorDistance[1] = cheat::ActorDistance[0];
-			cheat::EnterAimAddress[0] = cheat::ActorPlayer.Address[1];
+			cheat::EnterAimAddress[0] = cheat::ActorPlayer.Address[2];
 			//对象骨骼地址给EnterAimAddress[1]
 			cheat::EnterAimAddress[1] = cheat::ActorPlayer.SkeletonAddress[1];
 		}
@@ -31,7 +31,7 @@ void aimbot()
 	cheat::AimAddress[0] = cheat::EnterAimAddress[0];
 	cheat::AimAddress[1] = cheat::EnterAimAddress[1];
 	int lin_hp;
-	mem::Read(gameAddress::g_handle, cheat::AimAddress[0] + 0xB5C, &lin_hp, 4);
+	mem::Read(gameAddress::g_handle, cheat::AimAddress[0] + cs2_dumper::schemas::client_dll::C_BaseEntity::m_iHealth, &lin_hp, 4);
 	// 判断对方血量是否 > 0
 	if (lin_hp > 0)
 	{
@@ -43,8 +43,8 @@ void aimbot()
 
 			if (GetAsyncKeyState(Menu::Aimkey))
 			{
-				mem::Write(gameAddress::clientAddress + 视角::yam, &cheat::Aimmouse.x, sizeof(cheat::Aimmouse.x));
-				mem::Write(gameAddress::clientAddress + 视角::pitch, &cheat::Aimmouse.y, sizeof(cheat::Aimmouse.y));
+				mem::Write(gameAddress::clientAddress + cs2_dumper::offsets::client_dll::dwViewAngles , &cheat::Aimmouse.x, sizeof(cheat::Aimmouse.x));
+				mem::Write(gameAddress::clientAddress + cs2_dumper::offsets::client_dll::dwViewAngles + 0x4, &cheat::Aimmouse.y, sizeof(cheat::Aimmouse.y));
 			}
 		}
 	}
