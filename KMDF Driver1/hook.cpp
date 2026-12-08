@@ -83,12 +83,13 @@ NTSTATUS nullhook::hoook_handler(PVOID called_parrm)
 		//检查是否在有效内存，防止蓝屏
 		if (instructions->address < 0x7fffffffffff && instructions->address >0) {
 			PVOID kernelBuff = ExAllocatePool(NonPagedPool, instructions->size);
+			if (kernelBuff == 0) {
+				return STATUS_UNSUCCESSFUL;
+			}
 			if (!memcpy(kernelBuff, instructions->buffer_address, instructions->size))
 			{
 				return STATUS_UNSUCCESSFUL;
 			}
-			PEPROCESS process;
-			PsLookupProcessByProcessId((HANDLE)instructions->pid, &process);
 			write_kernel_memory((HANDLE)instructions->pid, instructions->address, kernelBuff, instructions->size);
 			ExFreePool(kernelBuff);
 		}
