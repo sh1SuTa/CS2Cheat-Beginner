@@ -154,7 +154,7 @@ ULONG64 get_module_base_x64(PEPROCESS proc, UNICODE_STRING module_name)
 
 			// 恢复当前线程上下文
 			KeUnstackDetachProcess(&state);
-			return baseAddress;  // 返回物理地址
+			return baseAddress;  //目标进程的虚拟地址
 		}
 	}
 
